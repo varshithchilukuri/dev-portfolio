@@ -5,6 +5,8 @@ import NavBarWithRouter from './components/NavBar';
 import Home from './components/Home';
 import endpoints from './constants/endpoints';
 
+const ALLOWED_COMPONENTS = ['About', 'Skills', 'Education', 'Experience', 'Projects'];
+
 function MainApp() {
   const [data, setData] = useState(null);
 
@@ -14,7 +16,7 @@ function MainApp() {
     })
       .then((res) => res.json())
       .then((res) => setData(res))
-      .catch((err) => err);
+      .catch((err) => console.error(err));
   }, []);
 
   return (
@@ -26,7 +28,13 @@ function MainApp() {
             <Route exact path="/" component={Home} />
             {data
               && data.sections.map((route) => {
-                const SectionComponent = React.lazy(() => import('./components/' + route.component));
+                if (!ALLOWED_COMPONENTS.includes(route.component)) {
+                  return null;
+                }
+                const SectionComponent = React.lazy(
+                  // eslint-disable-next-line prefer-template
+                  () => import('./components/' + route.component),
+                );
                 return (
                   <Route
                     key={route.headerTitle}

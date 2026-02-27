@@ -22,7 +22,7 @@ function Education(props) {
     })
       .then((res) => res.json())
       .then((res) => setData(res))
-      .catch((err) => err);
+      .catch((err) => console.error(err));
 
     if (window?.innerWidth < 576) {
       setMode('VERTICAL');

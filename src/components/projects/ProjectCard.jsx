@@ -6,6 +6,15 @@ import PropTypes from 'prop-types';
 import { ThemeContext } from 'styled-components';
 import ReactMarkdown from 'react-markdown';
 
+const isValidExternalUrl = (url) => {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+};
+
 const styles = {
   badgeStyle: {
     paddingLeft: 10,
@@ -63,7 +72,7 @@ const ProjectCard = (props) => {
               key={link.href}
               style={styles.buttonStyle}
               variant={'outline-' + theme.bsSecondaryVariant}
-              onClick={() => window.open(link.href, '_blank')}
+              onClick={() => isValidExternalUrl(link.href) && window.open(link.href, '_blank', 'noopener,noreferrer')}
             >
               {link.text}
             </Button>

@@ -6,6 +6,15 @@ import styled, { ThemeContext } from 'styled-components';
 import endpoints from '../constants/endpoints';
 import ThemeToggler from './ThemeToggler';
 
+const isValidExternalUrl = (url) => {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+};
+
 const styles = {
   logoStyle: {
     width: 50,
@@ -47,7 +56,7 @@ const NavBar = () => {
     })
       .then((res) => res.json())
       .then((res) => setData(res))
-      .catch((err) => err);
+      .catch((err) => console.error(err));
   }, []);
 
   return (
@@ -85,7 +94,7 @@ const NavBar = () => {
               && data.sections?.map((section, index) => (section?.type === 'link' ? (
                 <ExternalNavLink
                   key={section.title}
-                  href={section.href}
+                  href={isValidExternalUrl(section.href) ? section.href : '#'}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setExpanded(false)}

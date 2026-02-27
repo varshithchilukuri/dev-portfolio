@@ -41,7 +41,7 @@ function Experience(props) {
     })
       .then((res) => res.json())
       .then((res) => setData(res.experiences))
-      .catch((err) => err);
+      .catch((err) => console.error(err));
   }, []);
 
   return (

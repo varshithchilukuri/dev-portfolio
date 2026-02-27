@@ -29,7 +29,7 @@ const Projects = (props) => {
     })
       .then((res) => res.json())
       .then((res) => setData(res))
-      .catch((err) => err);
+      .catch((err) => console.error(err));
   }, []);
   const numberOfItems = showMore && data ? data.length : 6;
   return (
